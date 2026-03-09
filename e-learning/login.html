@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Sky Developers E-Learning</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body class="login-page">
+  <div class="page-shell">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-stack">
+            <span class="brand-name">Sky Developers</span>
+            <span class="brand-sub">E-Learning Login</span>
+          </span>
+        </a>
+      </div>
+    </header>
+    <main class="page-content">
+      <section class="glass-panel fade-in" style="max-width: 400px; margin: 2rem auto;">
+        <h1>Admin & Staff Login</h1>
+        <div id="netlify-login"></div>
+        <p style="margin-top:1rem; color:#ccc; font-size:0.95em;">Only authorized staff may log in.</p>
+      </section>
+    </main>
+  </div>
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.open();
+        }
+      });
+      window.netlifyIdentity.on("login", user => {
+        window.location.href = "/admin/";
+      });
+    }
+  </script>
+</body>
+</html>

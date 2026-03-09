@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses | Sky Developers Internship Learning Hub</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="scripts/content-loader.js"></script>
+  </head>
+  <body class="landing-page">
+    <div class="page-shell">
+      <header class="top-nav">
+        <div class="top-nav-inner">
+          <a href="index.html" class="brand" aria-label="Sky Developers Intern Training Portal">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-stack">
+              <span class="brand-name">Sky Developers</span>
+              <span class="brand-sub">Intern Training Portal</span>
+            </span>
+          </a>
+          <nav class="nav-links" aria-label="Main">
+            <span class="nav-link">All Courses</span>
+          </nav>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="hero">
+          <p class="eyebrow">Company E‑Learning Platform</p>
+          <h1 class="portal-hero-title">
+            Onboarding Training<br />
+            <span class="hero-highlight">Courses</span>
+          </h1>
+          <p class="portal-hero-sub">
+            Master professional architectural workflows — from project process and measurement to
+            AutoCAD, interior planning, and 3D visualization.
+          </p>
+        </section>
+
+        <section class="glass-panel fade-in" aria-label="Course cards">
+          <div class="courses-grid" id="coursesGrid"></div>
+        </section>
+        <script>
+          ContentLoader.loadCourses();
+        </script>
+      </main>
+
+      <footer class="page-footer">
+        <div class="page-footer-inner">
+          <p>© Sky Developers Ltd · Intern Training Portal</p>
+          <p>All modules are pre-linked: Courses → Lessons → Assignments → Success.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Data structure
+      const courses = [
+        {
+          id: "sky-developers-process",
+          title: "Our Process",
+          description: "Learn project workflow from client interaction to final execution. Apply these structured processes to real-world projects.",
+          icon: "🏗️",
+          color: "195, 100%, 50%",
+          modules: [
+            {
+              id: "orientation",
+              title: "Orientation / Basics",
+              type: "lesson",
+            },
+            {
+              id: "assignment-1",
+              title: "Assignment I",
+              type: "assignment",
+            },
+            {
+              id: "assignment-2",
+              title: "Assignment II",
+              type: "assignment",
+            },
+          ],
+        },
+        {
+          id: "measurement-site-practice",
+          title: "Measurement & Site Practice",
+          description: "Master measurement systems, unit conversions, professional tools, site measurement techniques, and best practices when on construction site.",
+          icon: "📐",
+          color: "160, 80%, 45%",
+          modules: [
+            {
+              id: "basics",
+              title: "Basics",
+              type: "lesson",
+            },
+            {
+              id: "assignment-1",
+              title: "Assignment I",
+              type: "assignment",
+            },
+            {
+              id: "assignment-2",
+              title: "Assignment II",
+              type: "assignment",
+            },
+          ],
+        },
+        {
+          id: "autocad-2d",
+          title: "AutoCAD (2D)",
+          description: "Professional AutoCAD training covering interface mastery, drawing tools, modification, layers, dimensioning, and preparing construction drawings for print.",
+          icon: "✏️",
+          color: "30, 90%, 55%",
+          modules: [
+            {
+              id: "basics",
+              title: "Basics",
+              type: "lesson",
+            },
+            {
+              id: "assignment-1",
+              title: "Assignment I",
+              type: "assignment",
+            },
+            {
+              id: "assignment-2",
+              title: "Assignment II",
+              type: "assignment",
+            },
+          ],
+        },
+        {
+          id: "interior-drawing-planning",
+          title: "Space Planning & Drawing",
+          description: "Learn architectural briefs, functional planning, space analysis, and interior design documentation for professional projects.",
+          icon: "🏠",
+          color: "280, 70%, 55%",
+          modules: [
+            {
+              id: "basics",
+              title: "Basics",
+              type: "lesson",
+            },
+            {
+              id: "assignment-1",
+              title: "Assignment I",
+              type: "assignment",
+            },
+            {
+              id: "assignment-2",
+              title: "Assignment II",
+              type: "assignment",
+            },
+          ],
+        },
+        {
+          id: "3ds-max-visualization",
+          title: "3Ds Max & Visualization",
+          description: "Master 3D architectural modeling, materials, lighting, rendering, and client-ready visualization using Autodesk 3ds Max with V-Ray/Corona.",
+          icon: "🎨",
+          color: "340, 80%, 55%",
+          modules: [
+            {
+              id: "basics",
+              title: "Basics",
+              type: "lesson",
+            },
+            {
+              id: "assignment-1",
+              title: "Assignment I",
+              type: "assignment",
+            },
+            {
+              id: "assignment-2",
+              title: "Assignment II",
+              type: "assignment",
+            },
+          ],
+        },
+      ];
+
+      // Map course IDs to HTML file paths
+      const courseHtmlMap = {
+        "sky-developers-process": "course-sky-process.html",
+        "measurement-site-practice": "course-measurement.html",
+        "autocad-2d": "course-autocad.html",
+        "interior-drawing-planning": "course-interior.html",
+        "3ds-max-visualization": "course-max3d.html",
+      };
+
+      // Map course IDs to CSS class names
+      const courseClassMap = {
+        "sky-developers-process": "sky-process",
+        "measurement-site-practice": "measurement",
+        "autocad-2d": "autocad",
+        "interior-drawing-planning": "interior",
+        "3ds-max-visualization": "max3d",
+      };
+
+      // Render course cards
+      function renderCourses() {
+        const grid = document.getElementById("coursesGrid");
+        grid.innerHTML = courses
+          .map(
+            (course) => `
+          <a href="${courseHtmlMap[course.id]}" class="course-card-wrapper">
+            <article class="course-card ${courseClassMap[course.id]}" style="--course-color: hsl(${course.color})">
+              <div class="course-card-head">
+                <div class="course-icon" aria-hidden="true">${course.icon}</div>
+                <div>
+                  <h3 class="course-card-title">${course.title}</h3>
+                  <p class="course-card-desc">${course.description}</p>
+                  <div class="course-card-meta">${course.modules.length} modules</div>
+                </div>
+              </div>
+            </article>
+          </a>
+        `
+          )
+          .join("");
+      }
+
+      // Helper functions
+      function getCourse(courseId) {
+        return courses.find((c) => c.id === courseId);
+      }
+
+      function getModule(courseId, moduleId) {
+        const course = getCourse(courseId);
+        return course?.modules.find((m) => m.id === moduleId);
+      }
+
+      function getNextModule(courseId, moduleId) {
+        const course = getCourse(courseId);
+        if (!course) return null;
+        const idx = course.modules.findIndex((m) => m.id === moduleId);
+        if (idx < course.modules.length - 1) {
+          return { courseId, moduleId: course.modules[idx + 1].id };
+        }
+        // Next course
+        const courseIdx = courses.findIndex((c) => c.id === courseId);
+        if (courseIdx < courses.length - 1) {
+          const nextCourse = courses[courseIdx + 1];
+          return { courseId: nextCourse.id, moduleId: nextCourse.modules[0].id };
+        }
+        return null;
+      }
+
+      function getNextCourse(courseId) {
+        const idx = courses.findIndex((c) => c.id === courseId);
+        if (idx < courses.length - 1) return courses[idx + 1];
+        return null;
+      }
+
+      // Initialize on page load
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderCourses);
+      } else {
+        renderCourses();
+      }
+    </script>
+  </body>
+</html>

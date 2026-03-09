@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course | Sky Developers E-Learning</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="scripts/content-loader.js"></script>
+</head>
+<body class="course-page">
+  <div class="page-shell">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-stack">
+            <span class="brand-name">Sky Developers</span>
+            <span class="brand-sub">Intern Training Portal</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="index.html" class="nav-link">All Courses</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page-content">
+      <section class="glass-panel fade-in">
+        <div class="section-header">
+          <a href="index.html" class="btn btn-link">← Back to Courses</a>
+          <p class="section-kicker" style="margin-top: 0.6rem;">Course</p>
+          <h1 id="courseTitle" class="section-title"></h1>
+        </div>
+        <div id="modulesContainer"></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const course = params.get('course');
+    if (course) {
+      document.getElementById('courseTitle').textContent = course;
+      ContentLoader.loadCoursePage(course);
+    }
+  </script>
+</body>
+</html>

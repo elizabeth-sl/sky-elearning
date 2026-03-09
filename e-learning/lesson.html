@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson | Sky Developers E-Learning</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="scripts/content-loader.js"></script>
+</head>
+<body class="lesson-page">
+  <div class="page-shell">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-stack">
+            <span class="brand-name">Sky Developers</span>
+            <span class="brand-sub">Intern Training Portal</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="index.html" class="nav-link">All Courses</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page-content">
+      <section class="glass-panel fade-in">
+        <div class="section-header">
+          <a href="index.html" class="btn btn-link">← Back to Courses</a>
+          <h1 id="lessonTitle" class="section-title"></h1>
+          <p>Course: <span id="lessonCourse"></span> | Module: <span id="lessonModule"></span></p>
+        </div>
+        <div id="lessonVideo"></div>
+        <div id="lessonBody"></div>
+        <div id="lessonResources"></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const lesson = params.get('lesson');
+    if (lesson) {
+      ContentLoader.loadLessonPage(lesson);
+    }
+  </script>
+</body>
+</html>

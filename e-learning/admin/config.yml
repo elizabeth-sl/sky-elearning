@@ -1,0 +1,68 @@
+backend:
+
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+site_url: "https://YOUR_NETLIFY_SITE_URL" # Replace with your Netlify site URL
+
+identity:
+  # Only allow admin/staff emails
+  # You can restrict by email domain or invite only
+  # See Netlify Identity settings in Netlify dashboard
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+
+  - name: "courses"
+    label: "Courses"
+    folder: "content/courses"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Course Title", name: "title", widget: "string" }
+      - { label: "Course Description", name: "description", widget: "text" }
+      - { label: "Course Image", name: "image", widget: "image" }
+
+  - name: "modules"
+    label: "Modules"
+    folder: "content/modules"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Module Title", name: "title", widget: "string" }
+      - label: "Course"
+        name: "course"
+        widget: "relation"
+        collection: "courses"
+        search_fields: ["title"]
+        value_field: "title"
+        display_fields: ["title"]
+
+  - name: "lessons"
+    label: "Lessons"
+    folder: "content/lessons"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Lesson Title", name: "title", widget: "string" }
+      - label: "Course"
+        name: "course"
+        widget: "relation"
+        collection: "courses"
+        search_fields: ["title"]
+        value_field: "title"
+        display_fields: ["title"]
+      - label: "Module"
+        name: "module"
+        widget: "relation"
+        collection: "modules"
+        search_fields: ["title"]
+        value_field: "title"
+        display_fields: ["title"]
+      - { label: "Lesson Video", name: "video", widget: "file", required: false }
+      - { label: "Lesson Content", name: "body", widget: "markdown" }
+      - { label: "Resources (PDFs, etc)", name: "resources", widget: "list", field: {label: "Resource", name: "resource", widget: "file"}, required: false }

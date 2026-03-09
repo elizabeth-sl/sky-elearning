@@ -1,0 +1,1391 @@
+/* Sky Developers Ltd — Intern Training Portal
+   Dark, glassmorphic, cyan-accented UI */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #eef4ff;
+  background-color: #060a13;
+  line-height: 1.6;
+}
+
+/* Page-specific backgrounds */
+body.landing-page {
+  background-image: url("assets/landing-page.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.sky-process-page {
+  background-image: url("assets/sky-process.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.sky-process-basics-page {
+  background-image: url("assets/our-process.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.measurement-page {
+  background-image: url("assets/measurement.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.autocad-page {
+  background-image: url("assets/autocad.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.interior-page {
+  background-image: url("assets/interior.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.max3d-page {
+  background-image: url("assets/max3d.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.page-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top navigation */
+
+.top-nav {
+  width: 100%;
+  padding: 1.15rem 1.5rem 0;
+}
+
+.top-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: url("assets/logo.png") center/contain no-repeat;
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.35), 0 14px 45px rgba(2, 6, 23, 0.9);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.nav-link {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(2, 6, 23, 0.45);
+  color: rgba(226, 232, 240, 0.9);
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 0 22px rgba(34, 211, 238, 0.24);
+}
+
+/* Hero section */
+
+.hero {
+  text-align: center;
+  margin: 0.65rem 0 1.6rem;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(99, 102, 241, 0.16));
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: rgba(226, 232, 240, 0.92);
+}
+
+.hero-title {
+  margin-top: 1.25rem;
+  font-size: clamp(2.2rem, 3.2vw + 1.4rem, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 22px 55px rgba(2, 6, 23, 0.92);
+}
+
+.hero-highlight {
+  background: linear-gradient(120deg, #22d3ee, #38bdf8, #a855f7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  max-width: 640px;
+  margin: 0.8rem auto 0;
+  font-size: 0.98rem;
+  color: rgba(203, 213, 225, 0.88);
+}
+
+.hero-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Cards & glassmorphism */
+
+.glass-panel {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 3rem 3.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01)),
+    linear-gradient(135deg, rgba(2, 6, 23, 0.65), rgba(15, 23, 42, 0.45));
+  box-shadow: 0 26px 70px rgba(2, 6, 23, 0.88), 0 0 38px rgba(34, 211, 238, 0.06), inset 0 1px 0 rgba(255,255,255,0.03);
+  backdrop-filter: blur(22px) saturate(160%) contrast(1.02);
+  -webkit-backdrop-filter: blur(22px) saturate(160%) contrast(1.02);
+}
+
+.glass-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  background: linear-gradient(180deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.01) 10%, rgba(255,255,255,0.00) 30%, rgba(0,0,0,0.12) 100%);
+}
+
+/* Global glossy overlay to add subtle sheen and depth */
+.page-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(800px 400px at 8% 12%, rgba(255,255,255,0.03), transparent 8%),
+    radial-gradient(600px 300px at 92% 82%, rgba(255,255,255,0.02), transparent 8%),
+    linear-gradient(180deg, rgba(6,10,19,0.45), rgba(6,10,19,0.62));
+  backdrop-filter: blur(6px) saturate(120%);
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+}
+
+/* Fixed overlay on body so background images receive the glassy sheen */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.62;
+  background:
+    radial-gradient(900px 420px at 6% 10%, rgba(255,255,255,0.06), transparent 6%),
+    radial-gradient(700px 320px at 94% 86%, rgba(255,255,255,0.035), transparent 6%),
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.06));
+  mix-blend-mode: overlay;
+}
+
+/* Ensure content stays above the overlay */
+.page-content,
+.top-nav-inner,
+.page-footer-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle animated diagonal sheen to add extra shine */
+.page-shell::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  width: 40%;
+  height: 140%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.00) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.00) 100%);
+  transform: translateX(-100%) rotate(-12deg);
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+  animation: sheen 6.5s linear infinite;
+}
+
+@keyframes sheen {
+  0% { transform: translateX(-100%) rotate(-12deg); opacity: 0.12; }
+  45% { opacity: 0.5; }
+  100% { transform: translateX(320%) rotate(-12deg); opacity: 0.0; }
+}
+
+/* Slightly glossier header and footer */
+.top-nav {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+  border-bottom: 1px solid rgba(148,163,184,0.06);
+}
+
+.page-footer {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.06));
+  border-top: 1px solid rgba(148,163,184,0.06);
+}
+
+/* Make glass-panel fill space on course pages */
+body.sky-process-page .glass-panel,
+body.measurement-page .glass-panel,
+body.autocad-page .glass-panel,
+body.interior-page .glass-panel,
+body.max3d-page .glass-panel {
+  flex: 1;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.75rem;
+  width: 100%;
+}
+
+.course-card {
+  position: relative;
+  padding: 1.8rem 1.6rem 1.8rem;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.14), transparent 55%),
+    linear-gradient(145deg, rgba(2, 6, 23, 0.90), rgba(15, 23, 42, 0.74));
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 18px 46px rgba(2, 6, 23, 0.92),
+    0 0 26px rgba(34, 211, 238, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.course-card::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  opacity: 0.12;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  filter: saturate(120%);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Course card wrapper link */
+.course-card-wrapper {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 1.2rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.course-card-wrapper:hover .course-card {
+  transform: translateY(-6px) translateZ(0);
+  box-shadow:
+    0 34px 78px rgba(2, 6, 23, 1),
+    0 0 46px rgba(34, 211, 238, 0.18);
+  border-color: rgba(34, 211, 238, 0.42);
+}
+
+.course-card-wrapper:hover .course-card::before {
+  opacity: 0.22;
+  transform: scale(1.05);
+}
+
+.course-card.sky-process::before {
+  background-image: url("assets/sky-process.jpg.jpg");
+}
+
+.course-card.measurement::before {
+  background-image: url("assets/measurement.jpg.jpg");
+}
+
+.course-card.autocad::before {
+  background-image: url("assets/autocad.jpg.jpg");
+}
+
+.course-card.interior::before {
+  background-image: url("assets/interior.jpg.jpg");
+}
+
+.course-card.max3d::before {
+  background-image: url("assets/max3d.jpg.jpg");
+}
+
+.course-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #bfdbfe;
+}
+
+.course-tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 0, #f9fafb, #38bdf8);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+}
+
+.course-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+  margin-bottom: 0.3rem;
+}
+
+.course-text {
+  font-size: 0.85rem;
+  color: #e5e7eb;
+}
+
+.course-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: #c7d2fe;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pill {
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  font-size: 0.72rem;
+}
+
+/* Portal course card format (landing + course pages) */
+
+.brand-stack {
+  display: grid;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.92);
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+.portal-hero-title {
+  margin-top: 1rem;
+  font-size: clamp(2.3rem, 4vw + 1rem, 3.6rem);
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  text-shadow: 0 26px 65px rgba(2, 6, 23, 0.95);
+}
+
+.portal-hero-sub {
+  max-width: 720px;
+  margin: 0.9rem auto 0;
+  font-size: 0.95rem;
+  color: rgba(203, 213, 225, 0.88);
+}
+
+.course-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.course-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.course-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 38px rgba(2, 6, 23, 0.85);
+  color: rgba(34, 211, 238, 0.95);
+  font-weight: 800;
+  font-size: 1.8rem;
+}
+
+.course-card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 0.05rem;
+}
+
+.course-card-desc {
+  margin-top: 0.35rem;
+  font-size: 0.98rem;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+.course-card-meta {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+.course-modules {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  display: grid;
+  gap: 1rem;
+  flex: 1;
+}
+
+.module-link {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.3rem;
+  border-radius: 0.95rem;
+  background: rgba(2, 6, 23, 0.38);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: rgba(226, 232, 240, 0.88);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.module-link:hover {
+  background: rgba(2, 6, 23, 0.62);
+  border-color: rgba(34, 211, 238, 0.34);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.14), 0 18px 40px rgba(2, 6, 23, 0.9);
+  transform: translateY(-1px);
+}
+
+.module-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.module-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.95);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+  flex: 0 0 auto;
+}
+
+.module-label-text {
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.module-right {
+  font-size: 0.9rem;
+  color: rgba(148, 163, 184, 0.95);
+  flex: 0 0 auto;
+}
+
+.module-arrow {
+  color: rgba(34, 211, 238, 0.9);
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  transition: all 0.18s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, rgba(148, 163, 184, 0.22), rgba(100, 116, 139, 0.18));
+  border: 1px solid rgba(148, 163, 184, 0.42);
+  color: #e2e8f0;
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, rgba(148, 163, 184, 0.32), rgba(100, 116, 139, 0.28));
+  border-color: rgba(191, 219, 254, 0.65);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border-color: rgba(148, 163, 184, 0.8);
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.btn-outline:hover {
+  border-color: rgba(191, 219, 254, 1);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.btn-soft {
+  background: rgba(248, 250, 252, 0.07);
+  border-color: rgba(148, 163, 184, 0.65);
+  color: #e5e7eb;
+}
+
+.btn-soft:hover {
+  background: rgba(248, 250, 252, 0.12);
+  border-color: rgba(191, 219, 254, 0.9);
+}
+
+.btn-link {
+  padding-inline: 0;
+  border: none;
+  color: #bfdbfe;
+}
+
+.btn-link:hover {
+  color: #e0f2fe;
+  text-decoration: underline;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+/* Section header for lessons */
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a5b4fc;
+}
+
+.section-title {
+  margin-top: 0.5rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.section-subtitle {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: #d1d5db;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.8rem;
+}
+
+.lesson-body {
+  font-size: 0.95rem;
+  color: #e5e7eb;
+}
+
+.lesson-body h3 {
+  font-size: 1rem;
+  margin-top: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.lesson-body h4 {
+  font-size: 0.95rem;
+  margin-top: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.lesson-body p + p {
+  margin-top: 0.35rem;
+}
+
+.lesson-body ul {
+  margin: 0.4rem 0 0.25rem 1.1rem;
+}
+
+.lesson-body li {
+  margin-bottom: 0.18rem;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.3rem;
+  margin-top: 1.2rem;
+}
+
+/* Lesson modules for basics pages */
+.lesson-modules {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.lesson-module-card {
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.lesson-module-header {
+  padding: 1.5rem 1.8rem;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(99, 102, 241, 0.08));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.lesson-module-header h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem;
+  color: #eef4ff;
+}
+
+.lesson-module-desc {
+  font-size: 0.95rem;
+  color: rgba(203, 213, 225, 0.85);
+  margin: 0;
+}
+
+.lesson-module-content {
+  padding: 1.8rem;
+  font-size: 0.95rem;
+}
+
+.lesson-module-content ul {
+  margin: 0 0 0 1.2rem;
+  padding: 0;
+}
+
+.lesson-module-content li {
+  margin-bottom: 0.6rem;
+  color: #d1d5db;
+}
+
+.lesson-module-content p {
+  margin: 0 0 1rem;
+  color: #d1d5db;
+}
+
+.process-steps {
+  display: grid;
+  gap: 1rem;
+}
+
+.process-step {
+  display: flex;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 0.8rem;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(99, 102, 241, 0.2));
+  border: 2px solid rgba(34, 211, 238, 0.5);
+  color: #38bdf8;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.step-content h4 {
+  font-size: 1rem;
+  margin: 0 0 0.4rem;
+  color: #eef4ff;
+  font-weight: 600;
+}
+
+.step-content p {
+  font-size: 0.9rem;
+  color: rgba(203, 213, 225, 0.8);
+  margin: 0;
+}
+
+.assignment-card .lesson-module-header {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(59, 130, 246, 0.08));
+  border-bottom-color: rgba(168, 85, 247, 0.2);
+}
+
+/* Collapsible/Details Elements */
+details {
+  cursor: pointer;
+}
+
+details + details {
+  margin-top: 1rem;
+}
+
+details.collapsible-card {
+  position: relative;
+}
+
+summary {
+  list-style: none;
+  outline: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:focus {
+  outline: 2px solid rgba(34, 211, 238, 0.3);
+  outline-offset: 2px;
+}
+
+/* Collapsible Module Cards */
+.collapsible-card summary {
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem 1.8rem;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(99, 102, 241, 0.08));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.collapsible-card summary:hover {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(99, 102, 241, 0.12));
+  border-bottom-color: rgba(34, 211, 238, 0.3);
+}
+
+.collapsible-card summary.expanded {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(99, 102, 241, 0.15));
+}
+
+.collapse-icon {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+  color: #38bdf8;
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.collapsible-card[open] .collapse-icon {
+  transform: rotate(180deg);
+}
+
+.collapsible-card[open] summary {
+  border-bottom-color: rgba(34, 211, 238, 0.3);
+}
+
+/* Collapsible Process Steps */
+.collapsible-step {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.collapsible-step:hover {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(34, 211, 238, 0.25);
+}
+
+.collapsible-step[open] {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.step-header:hover {
+  background-color: rgba(6, 10, 19, 0.3);
+}
+
+.step-header h4 {
+  font-size: 1rem;
+  margin: 0;
+  color: #eef4ff;
+  font-weight: 600;
+  flex: 1;
+}
+
+.step-description {
+  padding: 0 1.2rem 1.2rem 4.4rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+.step-description p {
+  font-size: 0.9rem;
+  color: rgba(203, 213, 225, 0.8);
+  margin: 0;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.assignment-card.collapsible-card summary {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(59, 130, 246, 0.08));
+  border-bottom-color: rgba(168, 85, 247, 0.2);
+}
+
+.assignment-card.collapsible-card summary:hover {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(59, 130, 246, 0.12));
+  border-bottom-color: rgba(168, 85, 247, 0.3);
+}
+
+
+
+.module-card {
+  padding: 1.2rem;
+  border-radius: 0.9rem;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.6);
+}
+
+.module-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.module-card p {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.module-card ul {
+  margin-left: 1.1rem;
+}
+
+.key-points {
+  padding: 1rem 1rem 1.1rem;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 0 0, rgba(251, 250, 255, 0.18), transparent 60%),
+    linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.65));
+  border: 1px solid rgba(129, 140, 248, 0.7);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+}
+
+.key-points h3 {
+  font-size: 0.98rem;
+  margin-bottom: 0.4rem;
+}
+
+.key-points ul {
+  margin-left: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.meta-list {
+  list-style: none;
+  margin-top: 0.4rem;
+  font-size: 0.86rem;
+  color: #c7d2fe;
+}
+
+.meta-list li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.15rem;
+}
+
+/* Forms & assignments */
+
+.form-card {
+  max-width: 640px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+label {
+  font-size: 0.86rem;
+  color: #e5e7eb;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="file"],
+textarea {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.85);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+input[type="file"] {
+  padding-block: 0.4rem;
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(129, 140, 248, 1);
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.8), 0 0 24px rgba(129, 140, 248, 0.6);
+  background: rgba(15, 23, 42, 1);
+}
+
+.helper-text {
+  font-size: 0.75rem;
+  color: #a5b4fc;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: rgba(22, 163, 74, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.6);
+  color: #bbf7d0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 0, #ecfdf5, #22c55e);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+}
+
+.success-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(74, 222, 128, 0.7);
+  background: radial-gradient(circle at 30% 0, #bbf7d0, #16a34a);
+  box-shadow: 0 18px 40px rgba(22, 163, 74, 0.9);
+  margin-bottom: 0.75rem;
+}
+
+.success-icon span {
+  font-size: 1.4rem;
+}
+
+/* Footer */
+
+.page-footer {
+  padding: 0 1.5rem 1.4rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.page-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Animations */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.7s ease both;
+}
+
+/* Responsive tweaks */
+
+@media (max-width: 768px) {
+  .page-content {
+    padding-inline: 1.1rem;
+  }
+
+  .glass-panel {
+    padding: 2rem 1.6rem 2.2rem;
+  }
+
+  .two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top-nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+}
+
+/* Sky-process basics — color adjustments to blend with background image */
+body.sky-process-basics-page .lesson-module-card {
+  background: linear-gradient(180deg, rgba(6,10,19,0.22), rgba(6,10,19,0.18));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 24px rgba(6,10,19,0.55);
+}
+
+body.sky-process-basics-page .lesson-module-card .lesson-module-header {
+  background: transparent;
+  border-bottom-color: rgba(255,255,255,0.05);
+}
+
+body.sky-process-basics-page .lesson-module-content {
+  background: transparent;
+  color: #e6eef9;
+}
+
+body.sky-process-basics-page .process-step {
+  background: rgba(6,10,19,0.36);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+body.sky-process-basics-page .step-number {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #cfeeff;
+}
+
+body.sky-process-basics-page .collapse-icon {
+  color: #d5f3ff;
+}
+
+/* Measurement page specific color scheme - cream/beige with warm undertones */
+body.measurement-page .section-kicker {
+  color: #e8dcc4;
+}
+
+body.measurement-page .eyebrow {
+  background: linear-gradient(90deg, rgba(232, 220, 196, 0.16), rgba(217, 119, 6, 0.12));
+  border: 1px solid rgba(217, 119, 6, 0.18);
+}
+
+body.measurement-page .hero-highlight {
+  background: linear-gradient(120deg, #e8dcc4, #d4af85, #c99a6e);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+body.measurement-page .btn-primary {
+  background: linear-gradient(135deg, rgba(232, 220, 196, 0.15), rgba(217, 119, 6, 0.1));
+  border: 1px solid rgba(217, 119, 6, 0.32);
+  color: #f5f1e8;
+}
+
+body.measurement-page .btn-primary:hover {
+  background: linear-gradient(135deg, rgba(232, 220, 196, 0.22), rgba(217, 119, 6, 0.16));
+  border-color: rgba(217, 119, 6, 0.5);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+body.measurement-page .nav-link {
+  border-color: rgba(217, 119, 6, 0.16);
+}
+
+body.measurement-page .nav-link:hover {
+  border-color: rgba(217, 119, 6, 0.42);
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.2), 0 0 22px rgba(217, 119, 6, 0.18);
+}
+
+body.measurement-page .glass-panel {
+  border-color: rgba(217, 119, 6, 0.12);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015)),
+    linear-gradient(135deg, rgba(232, 220, 196, 0.08), rgba(217, 119, 6, 0.06));
+  box-shadow: 0 26px 70px rgba(2, 6, 23, 0.88), 0 0 38px rgba(217, 119, 6, 0.04), inset 0 2px 8px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px) saturate(150%) contrast(1.05);
+  -webkit-backdrop-filter: blur(16px) saturate(150%) contrast(1.05);
+}
+
+body.measurement-page .lesson-module-card {
+  background: rgba(217, 119, 6, 0.08);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+body.measurement-page .lesson-module-card {
+  background: rgba(232, 220, 196, 0.06);
+  border: 1px solid rgba(217, 119, 6, 0.15);
+}
+
+body.measurement-page .lesson-module-header {
+  background: linear-gradient(135deg, rgba(232, 220, 196, 0.1), rgba(217, 119, 6, 0.08));
+  border-bottom: 1px solid rgba(217, 119, 6, 0.16);
+}
+
+body.measurement-page .lesson-module-header h2 {
+  color: #f5f1e8;
+}
+
+body.measurement-page .lesson-module-desc {
+  color: rgba(245, 241, 232, 0.85);
+}
+
+body.measurement-page .assignment-card .lesson-module-header {
+  border-color: rgba(217, 119, 6, 0.14);
+}
+
+body.measurement-page .module-link:hover {
+  background: rgba(2, 6, 23, 0.62);
+  border-color: rgba(217, 119, 6, 0.28);
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.12), 0 18px 40px rgba(2, 6, 23, 0.9);
+}
+
+body.measurement-page .module-dot {
+  background: rgba(217, 119, 6, 0.85);
+  box-shadow: 0 0 16px rgba(217, 119, 6, 0.25);
+}
+
+body.measurement-page .module-arrow {
+  color: rgba(217, 119, 6, 0.8);
+}
+
+body.measurement-page .collapsible-card summary {
+  background: linear-gradient(135deg, rgba(232, 220, 196, 0.1), rgba(217, 119, 6, 0.08));
+  border-bottom: 1px solid rgba(217, 119, 6, 0.14);
+}
+
+body.measurement-page .collapsible-card summary:hover {
+  background: linear-gradient(135deg, rgba(232, 220, 196, 0.15), rgba(217, 119, 6, 0.1));
+  border-bottom-color: rgba(217, 119, 6, 0.24);
+}
+
+body.measurement-page .collapsible-card summary.expanded {
+  background: linear-gradient(135deg, rgba(232, 220, 196, 0.12), rgba(217, 119, 6, 0.09));
+}
+
+body.measurement-page .collapse-icon {
+  color: #d4af85;
+}
+
+body.measurement-page .collapsible-card[open] summary {
+  border-bottom-color: rgba(217, 119, 6, 0.24);
+}
+
+body.measurement-page .collapsible-step {
+  border-color: rgba(217, 119, 6, 0.12);
+}
+
+body.measurement-page .collapsible-step:hover {
+  border-color: rgba(217, 119, 6, 0.2);
+}
+
+body.measurement-page .collapsible-step[open] {
+  border-color: rgba(217, 119, 6, 0.28);
+}
+
+body.measurement-page .step-number {
+  background: linear-gradient(135deg, rgba(232, 220, 196, 0.15), rgba(217, 119, 6, 0.12));
+  border: 2px solid rgba(217, 119, 6, 0.4);
+  color: #d4af85;
+}
+
+body.measurement-page summary:focus {
+  outline: 2px solid rgba(217, 119, 6, 0.24);
+  outline-offset: 2px;
+}
+
+body.measurement-page .assignment-card .lesson-module-header {
+  background: linear-gradient(135deg, rgba(232, 220, 196, 0.1), rgba(217, 119, 6, 0.08));
+  border-bottom-color: rgba(217, 119, 6, 0.16);
+}
+
+body.measurement-page .assignment-card.collapsible-card summary {
+  background: linear-gradient(135deg, rgba(232, 220, 196, 0.1), rgba(217, 119, 6, 0.08));
+  border-bottom-color: rgba(217, 119, 6, 0.16);
+}
+
+body.measurement-page .assignment-card.collapsible-card summary:hover {
+  background: linear-gradient(135deg, rgba(232, 220, 196, 0.15), rgba(217, 119, 6, 0.1));
+  border-bottom-color: rgba(217, 119, 6, 0.24);
+}
+
+body.measurement-page .course-icon {
+  color: rgba(217, 119, 6, 0.85);
+}
+
+body.measurement-page .course-tag {
+  color: #e8dcc4;
+}
+
+body.measurement-page .course-tag-dot {
+  background: radial-gradient(circle at 30% 0, #f9fafb, #d4af85);
+  box-shadow: 0 0 14px rgba(217, 119, 6, 0.6);
+}
+
+body.measurement-page .key-points {
+  border: 1px solid rgba(217, 119, 6, 0.5);
+}
+
+
+
+body.measurement-page .section-title {
+  color: #f5f1e8;
+}
+
+body.measurement-page .section-subtitle {
+  color: rgba(245, 241, 232, 0.88);
+}
+
+body.measurement-page .lesson-body {
+  color: rgba(245, 241, 232, 0.9);
+}
+
+body.measurement-page .lesson-body h3,
+body.measurement-page .lesson-body h4 {
+  color: #f5f1e8;
+}
+
